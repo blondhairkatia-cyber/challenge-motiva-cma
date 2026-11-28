@@ -1,0 +1,11 @@
+id,tipo,descricao,rodovia,km,sentido,latitude,longitude,estado,idade_anos,vida_util_anos,disponibilidade_30d,alarmes_menores_30d,alarmes_criticos_30d,falhas_90d,dias_desde_manutencao,intervalo_preventiva_dias,criticidade
+CFTV-001,CFTV,Camera PTZ de praca de pedagio,SP-348,38.5,Norte,-23.2101,-46.8402,online,2,8,99.6,2,0,0,40,180,3
+CFTV-014,CFTV,Camera fixa de tunel,SP-348,52.1,Sul,-23.1650,-46.8853,online,5,8,96.5,6,1,1,150,180,5
+PMV-003,PMV,Painel antes do trecho de serra,SP-348,61.0,Sul,-23.1302,-46.9105,degradado,7,10,92.0,8,3,2,200,180,5
+PMV-007,PMV,Painel de acesso urbano,SP-348,30.2,Norte,-23.2504,-46.8001,online,1,10,99.9,0,0,0,20,180,3
+SAT-002,SAT,Sensor de trafego (laco indutivo),SP-348,44.0,Norte,-23.1903,-46.8604,online,6,7,97.8,5,0,1,100,180,2
+SAT-005,SAT,Sensor de trafego (radar),SP-348,70.3,Sul,-23.0905,-46.9452,offline,3,7,85.0,1,2,1,60,180,2
+SCA-001,SCA,Estacao meteorologica de serra,SP-348,63.4,Sul,-23.1204,-46.9203,online,4,10,98.5,3,0,0,170,180,5
+SCA-004,SCA,Estacao meteorologica de planalto,SP-348,85.0,Norte,-23.0302,-47.0001,online,2,10,99.7,1,0,0,30,180,2
+CALL-021,CALLBOX,Telefone de emergencia,SP-348,58.6,Sul,-23.1408,-46.9002,degradado,9,10,94.0,4,1,2,210,180,4
+CALL-022,CALLBOX,Telefone de emergencia,SP-348,58.8,Norte,-23.1405,-46.9010,online,3,10,98.9,2,0,0,90,180,4
