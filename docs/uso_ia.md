@@ -14,3 +14,12 @@ O Challenge permite e incentiva o uso de IA como apoio. Este arquivo registra co
 | Diagramas | Gerados por código (matplotlib) | Conferir se representam a proposta |
 
 **Compromisso:** os critérios e a arquitetura só ficam no trabalho se o integrante conseguir justificá-los. O que for alterado depois da revisão deve ser anotado aqui.
+
+## Alterações depois da revisão
+
+| Data | O que mudou | Por quê |
+|---|---|---|
+| 01/12/2026 | `cma.py`: validação dos dados lidos (vida útil e intervalo de preventiva maiores que zero, disponibilidade entre 0 e 100) e proteção da regressão com menos de 2 pontos | Revisão do código com IA (Codex, da OpenAI): o programa quebrava com dado inválido |
+| 01/12/2026 | `cma.py`: desempate da fila (criticidade, depois IS mais baixo) e coluna MOTIVO na saída | Implementar as regras 3 e 4 da seção 5.3, que estavam só no texto |
+| 01/12/2026 | Prioridade continua (100 − IS) × criticidade ÷ 5; a tendência age pela condição (regra 2) | Manter a conta simples de explicar; a regra 2 já muda a ação do SCA-001 |
+| 01/12/2026 | README: nota de que pandas, SQLite e Streamlit são planejados para a Sprint 2 | Deixar claro o que já existe e o que é plano |

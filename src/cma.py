@@ -19,6 +19,10 @@ def ler_equipamentos(caminho):
             for campo in ['alarmes_menores_30d', 'alarmes_criticos_30d', 'falhas_90d',
                           'dias_desde_manutencao', 'intervalo_preventiva_dias', 'criticidade']:
                 linha[campo] = int(linha[campo])
+            if linha['vida_util_anos'] <= 0 or linha['intervalo_preventiva_dias'] <= 0:
+                print(f"AVISO: {linha['id']} ignorado (vida util ou intervalo de preventiva invalido)")
+                continue
+            linha['disponibilidade_30d'] = min(100, max(0, linha['disponibilidade_30d']))
             equipamentos.append(linha)
     return equipamentos
 
@@ -75,10 +79,14 @@ NIVEIS = ['normal', 'atencao', 'critico']
 def regressao_linear(pontos):
     # minimos quadrados: y = a + b*x ; devolve (a, b)
     n = len(pontos)
+    if n < 2:
+        return (pontos[0][1] if pontos else 0), 0
     media_x = sum(x for x, y in pontos) / n
     media_y = sum(y for x, y in pontos) / n
     cima = sum((x - media_x) * (y - media_y) for x, y in pontos)
     baixo = sum((x - media_x) ** 2 for x, y in pontos)
+    if baixo == 0:
+        return media_y, 0
     b = cima / baixo
     a = media_y - b * media_x
     return a, b
@@ -92,13 +100,18 @@ def dias_ate_limite(a, b, dia_atual, limite):
     return max(0, round(dia_cruza - dia_atual))
 
 
+def chave_fila(eq):
+    # maior prioridade; empate -> maior criticidade; depois menor IS
+    return (eq['prioridade'], eq['criticidade'], -eq['indice'])
+
+
 def ordenar_por_prioridade(lista):
-    # insertion sort: maior prioridade primeiro
+    # insertion sort: maior chave primeiro
     ordenada = lista[:]
     for i in range(1, len(ordenada)):
         atual = ordenada[i]
         j = i - 1
-        while j >= 0 and ordenada[j]['prioridade'] < atual['prioridade']:
+        while j >= 0 and chave_fila(ordenada[j]) < chave_fila(atual):
             ordenada[j + 1] = ordenada[j]
             j -= 1
         ordenada[j + 1] = atual
@@ -113,28 +126,54 @@ def buscar(lista, id_procurado):
     return None
 
 
+NOMES_PENALIDADE = {'disp': 'disponibilidade', 'alarme': 'alarmes', 'manut': 'preventiva atrasada',
+                    'vida': 'idade', 'falha': 'falhas recentes'}
+
+
+def motivo(eq):
+    # explica a decisao: maior penalidade + regras especiais aplicadas
+    pen = penalidades(eq)
+    maior = max(pen, key=pen.get)
+    texto = f"-{pen[maior]:.0f} por {NOMES_PENALIDADE[maior]}"
+    if eq['estado'] == 'offline':
+        texto += '; offline'
+    if eq['subiu_por_tendencia']:
+        texto += f"; tendencia {eq['tendencia']}/dia"
+    return texto
+
+
+def calcular_prioridade(eq):
+    # a tendencia ja age pela condicao (regra 2 sobe um nivel -> muda a acao); a prioridade fica so com IS e
+    # criticidade para continuar facil de explicar: (100 - IS) x criticidade / 5, de 0 a 100 (README 5.2)
+    return round((100 - eq['indice']) * eq['criticidade'] / 5, 1)
+
+
 def analisar(equipamentos, historico):
     for eq in equipamentos:
         eq['indice'] = indice_saude(eq)
         eq['condicao'] = classificar(eq, eq['indice'])
         eq['tendencia'] = None
-        eq['dias_ate_atencao'] = None
+        eq['dias_ate_critico'] = None
+        eq['subiu_por_tendencia'] = False
         if eq['id'] in historico:
-            a, b = regressao_linear(historico[eq['id']])
+            pontos = historico[eq['id']]
+            a, b = regressao_linear(pontos)
             eq['tendencia'] = round(b, 2)
-            eq['dias_ate_atencao'] = dias_ate_limite(a, b, len(historico[eq['id']]), LIMITE_NORMAL)
+            eq['dias_ate_critico'] = dias_ate_limite(a, b, len(pontos), LIMITE_ATENCAO)
             if b < QUEDA_POR_DIA and eq['condicao'] != 'critico':
                 eq['condicao'] = NIVEIS[NIVEIS.index(eq['condicao']) + 1]
+                eq['subiu_por_tendencia'] = True
         eq['acao'] = MATRIZ[eq['condicao']][faixa_criticidade(eq['criticidade'])]
-        eq['prioridade'] = round((100 - eq['indice']) * eq['criticidade'] / 5, 1)
+        eq['prioridade'] = calcular_prioridade(eq)
+        eq['motivo'] = motivo(eq)
     return equipamentos
 
 
 def mostrar(equipamentos):
-    print(f"{'ID':<9}{'TIPO':<8}{'KM':>6}{'IS':>7}  {'CONDICAO':<9}{'CRIT':>5}{'PRIOR':>7}  ACAO")
+    print(f"{'ID':<9}{'TIPO':<8}{'KM':>6}{'IS':>7}  {'CONDICAO':<9}{'CRIT':>5}{'PRIOR':>7}  {'ACAO':<23}MOTIVO")
     for eq in equipamentos:
         print(f"{eq['id']:<9}{eq['tipo']:<8}{eq['km']:>6}{eq['indice']:>7}  {eq['condicao']:<9}"
-              f"{eq['criticidade']:>5}{eq['prioridade']:>7}  {eq['acao']}")
+              f"{eq['criticidade']:>5}{eq['prioridade']:>7}  {eq['acao']:<23}{eq['motivo']}")
 
 
 if __name__ == '__main__':
@@ -145,4 +184,4 @@ if __name__ == '__main__':
 
     sca = buscar(equipamentos, 'SCA-001')
     print(f"\nTendencia SCA-001: {sca['tendencia']} pontos/dia -> "
-          f"cruza o limite de atencao em ~{sca['dias_ate_atencao']} dia(s)")
+          f"chega a critico (IS 40) em ~{sca['dias_ate_critico']} dias")

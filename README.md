@@ -400,7 +400,9 @@ Exemplos com os dados simulados: câmera do túnel (CFTV-014) = 1 + 2 + 1 + 1 = 
 | 6 | Cadastro de OS + retroalimentação | 1, 4 |
 | 7 | Calibração dos pesos e documentação | 3, 6 |
 
-### Tecnologias escolhidas
+### Tecnologias escolhidas (planejadas para a Sprint 2)
+
+O experimento da Sprint 1 usa só Python básico (`csv`) e `matplotlib` para as imagens. As ferramentas abaixo entram a partir da Sprint 2.
 
 | Tecnologia | Uso | Justificativa |
 |---|---|---|
@@ -430,7 +432,7 @@ CHALLENGE-MOTIVA-CMA/
     └── gerar_diagramas.py        ← gera as imagens de docs/img
 ```
 
-A Sprint 1 não exige código; o `src/` é um **experimento** para provar que o modelo e as regras funcionam com os dados simulados.
+A Sprint 1 não exige código; o `src/` é um **experimento** para provar que o modelo e as regras funcionam com os dados simulados. O núcleo da proposta está em `cma.py`; o `gerar_diagramas.py` é só apoio visual (desenha as figuras deste README). A saída de `cma.py` mostra, para cada ativo, a **maior penalidade** e as regras especiais aplicadas (coluna MOTIVO), que é a justificativa rastreável descrita na seção 5.3.
 
 ```bash
 python src/cma.py                                   # imprime a fila de manutenção
@@ -442,7 +444,7 @@ python src/gerar_diagramas.py                       # recria as imagens de docs/
 
 ## 10. Uso de IA neste trabalho
 
-Conforme permitido pelo Challenge, foi usada IA generativa (Claude, da Anthropic) como apoio para pesquisar referências, organizar a estrutura do documento, revisar o texto e gerar os diagramas. O registro detalhado está em [`docs/uso_ia.md`](docs/uso_ia.md). As fontes foram conferidas nos links da seção 11, e o integrante revisou os critérios, pesos e regras e é capaz de explicá-los.
+Conforme permitido pelo Challenge, foi usada IA generativa (Claude, da Anthropic) como apoio para pesquisar referências, organizar a estrutura do documento, revisar o texto e gerar os diagramas; o código experimental também passou por uma revisão com o Codex (OpenAI). O registro detalhado está em [`docs/uso_ia.md`](docs/uso_ia.md). As fontes foram conferidas nos links da seção 11, e o integrante revisou os critérios, pesos e regras e é capaz de explicá-los.
 
 ---
 
