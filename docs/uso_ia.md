@@ -23,3 +23,4 @@ O Challenge permite e incentiva o uso de IA como apoio. Este arquivo registra co
 | 01/12/2026 | `cma.py`: desempate da fila (criticidade, depois IS mais baixo) e coluna MOTIVO na saída | Implementar as regras 3 e 4 da seção 5.3, que estavam só no texto |
 | 01/12/2026 | Prioridade continua (100 − IS) × criticidade ÷ 5; a tendência age pela condição (regra 2) | Manter a conta simples de explicar; a regra 2 já muda a ação do SCA-001 |
 | 01/12/2026 | README: nota de que pandas, SQLite e Streamlit são planejados para a Sprint 2 | Deixar claro o que já existe e o que é plano |
+| 01/12/2026 | `tests/test_cma.py`: 15 testes (faixas do IS, tetos das penalidades, offline, regressão, tendência, desempate da fila, linha inválida no CSV) | Provar que as regras do README são as mesmas do código e não quebrar nada na Sprint 2 |

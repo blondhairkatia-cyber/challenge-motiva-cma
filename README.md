@@ -427,15 +427,18 @@ CHALLENGE-MOTIVA-CMA/
 ├── docs/
 │   ├── img/                      ← diagramas e protótipo do painel (PNG)
 │   └── uso_ia.md                 ← registro do uso de IA
-└── src/
-    ├── cma.py                    ← índice de saúde, classificação, regras, regressão, ordenação
-    └── gerar_diagramas.py        ← gera as imagens de docs/img
+├── src/
+│   ├── cma.py                    ← índice de saúde, classificação, regras, regressão, ordenação
+│   └── gerar_diagramas.py        ← gera as imagens de docs/img
+└── tests/
+    └── test_cma.py               ← 15 testes automáticos das regras (unittest)
 ```
 
 A Sprint 1 não exige código; o `src/` é um **experimento** para provar que o modelo e as regras funcionam com os dados simulados. O núcleo da proposta está em `cma.py`; o `gerar_diagramas.py` é só apoio visual (desenha as figuras deste README). A saída de `cma.py` mostra, para cada ativo, a **maior penalidade** e as regras especiais aplicadas (coluna MOTIVO), que é a justificativa rastreável descrita na seção 5.3.
 
 ```bash
 python src/cma.py                                   # imprime a fila de manutenção
+python -m unittest discover tests -v                # roda os testes (não precisa instalar nada)
 pip install matplotlib                              # só para as imagens
 python src/gerar_diagramas.py                       # recria as imagens de docs/img
 ```
